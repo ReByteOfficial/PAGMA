@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGMA - Peruvian Australian & Global Mining Alliance</title>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        pagma: {
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA7C11',
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            accent: '#38BDF8',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glass-hover': '0 12px 40px 0 rgba(212, 175, 55, 0.25)',
+                        'glow': '0 0 25px rgba(212, 175, 55, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .liquid-glass-card {
+            background: rgba(10, 25, 47, 0.3);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-glass-card:hover {
+            background: rgba(15, 30, 55, 0.4);
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-liquid-glass {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-liquid-glass:hover::before {
+            left: 150%;
+        }
+
+        .btn-liquid-glass:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-liquid-gold {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4) 0%, rgba(170, 124, 17, 0.2) 100%);
+            border: 1px solid rgba(243, 229, 171, 0.5);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-liquid-gold:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.55) 0%, rgba(170, 124, 17, 0.35) 100%);
+            border-color: rgba(243, 229, 171, 0.8);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.4), 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-bg {
+            background-image: 
+                linear-gradient(to bottom, rgba(10, 25, 47, 0.25), rgba(10, 25, 47, 0.45), rgba(10, 25, 47, 0.85)),
+                url('pagmawallpaper.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        #dynamic-island {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0px;
+            background: rgba(10, 25, 47, 0.15);
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.2rem 3rem;
+        }
+
+        #dynamic-island.scrolled {
+            max-width: 48rem;
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            background: rgba(10, 25, 47, 0.4);
+            backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #9A7B1C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.12) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg) translateY(-100%);
+            transition: transform 0.8s ease;
+        }
+        .shine-effect:hover::after {
+            transform: rotate(30deg) translateY(100%);
+        }
+    </style>
+</head>
+<body class="bg-pagma-navy text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-pagma-gold selection:text-pagma-navy hero-bg">
+
+    <!-- DYNAMIC ISLAND LIQUID GLASS NAVBAR WITH MOBILE HAMBURGER -->
+    <header class="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pt-0 transition-all duration-300" id="header-wrap">
+        <nav id="dynamic-island" class="flex items-center justify-between transition-all duration-500">
+            <!-- Brand Logo & Title -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 rounded-full flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pagma-goldDark to-pagma-gold p-[1px] shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <img src="pagmalogo.png" 
+                         alt="PAGMA Logo" 
+                         class="w-full h-full object-cover rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/100x100/0A192F/D4AF37?text=PAGMA';">
+                </div>
+                <span class="font-serif font-bold text-lg tracking-wider text-white group-hover:text-pagma-gold transition-colors drop-shadow">
+                    PAGMA
+                </span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/15 shadow-inner hover:bg-white/25 transition-all duration-200">Home</a>
+                <a href="events.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Events</a>
+                <a href="support.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Join & Support</a>
+                <a href="#sponsors" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Sponsors</a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="menu-btn" aria-label="Toggle Navigation Menu" class="md:hidden p-2 rounded-full text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden w-[90%] max-w-sm mt-3 p-4 rounded-3xl liquid-glass border border-white/20 flex flex-col space-y-2 text-center shadow-2xl">
+            <a href="index.html" class="py-2.5 rounded-xl font-medium text-white bg-white/15">Home</a>
+            <a href="events.html" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Events</a>
+            <a href="support.html" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Join & Support</a>
+            <a href="#sponsors" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Sponsors</a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO WALLPAPER SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+        <div class="relative max-w-5xl mx-auto text-center z-10 space-y-8 mt-16">
+            
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto drop-shadow-lg">
+                Connecting Global Mining Professionals with <span class="gold-gradient-text drop-shadow-md">Peruvian Insight</span>
+            </h1>
+
+            <!-- Subtle Blinking Event Alert Pill -->
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-slate-900/60 border border-pagma-gold/50 backdrop-blur-xl shadow-glow transition-transform hover:scale-105">
+                <span class="w-2.5 h-2.5 rounded-full bg-pagma-gold animate-ping"></span>
+                <a href="events.html" class="text-xs sm:text-sm font-semibold tracking-wide text-pagma-goldLight hover:underline">
+                    Upcoming Event: Dinner Gala — Sat 5 Dec 2026
+                </a>
+            </div>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto font-light leading-relaxed drop-shadow">
+                Empowering collaboration through strategic events, sustainable innovation, and shared international expertise.
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#about" class="btn-liquid-glass btn-liquid-gold w-full sm:w-auto px-8 py-4 rounded-full font-bold text-sm tracking-wide text-white flex items-center justify-center gap-2">
+                    <span>Explore PAGMA</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#linkedin-section" class="btn-liquid-glass w-full sm:w-auto px-8 py-4 rounded-full text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+                    <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+                    <span>Follow Alliance</span>
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="pt-12 animate-bounce opacity-80">
+                <a href="#about" aria-label="Scroll Down" class="p-2 inline-block rounded-full hover:bg-white/10 transition-colors">
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-pagma-gold"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT PAGMA -->
+    <section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center space-y-4 mb-16">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-pagma-gold uppercase bg-pagma-gold/15 border border-pagma-gold/30">
+                Who We Are
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif tracking-wide drop-shadow-md">
+                About PAGMA
+            </h2>
+            <div class="w-20 h-1 bg-pagma-gold mx-auto rounded-full"></div>
+        </div>
+
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden shine-effect">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-pagma-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- Monica Malaga (CFO) -->
+                <div class="liquid-glass rounded-2xl p-6 text-center space-y-4 flex flex-col items-center justify-center border border-white/20 hover:border-pagma-gold/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-slate-900/60 border border-pagma-gold/50 flex items-center justify-center text-pagma-gold font-bold text-lg shadow-md">
+                        MM
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white drop-shadow-sm">Monica Malaga</h4>
+                        <p class="text-xs text-pagma-gold font-medium mt-1">Chief Financial Officer (CFO)</p>
+                    </div>
+                </div>
+
+                <!-- Flor Canning (CEO) -->
+                <div class="liquid-glass rounded-2xl p-6 text-center space-y-4 flex flex-col items-center justify-center border border-pagma-gold/60 bg-pagma-gold/10 shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-slate-900/80 border-2 border-pagma-gold flex items-center justify-center text-pagma-gold font-bold text-lg shadow-lg">
+                        FC
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white drop-shadow-sm">Flor Canning</h4>
+                        <p class="text-xs text-pagma-gold font-semibold mt-1">Chief Executive Officer (CEO)</p>
+                    </div>
+                </div>
+
+                <!-- Rosario Florez (CMC) -->
+                <div class="liquid-glass rounded-2xl p-6 text-center space-y-4 flex flex-col items-center justify-center border border-white/20 hover:border-pagma-gold/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-slate-900/60 border border-pagma-gold/50 flex items-center justify-center text-pagma-gold font-bold text-lg shadow-md">
+                        RF
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white drop-shadow-sm">Rosario Florez</h4>
+                        <p class="text-xs text-pagma-gold font-medium mt-1">Chief Marketing & Communications (CMC)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center pt-4 border-t border-white/10">
+                <p class="text-base sm:text-lg text-slate-100 leading-relaxed font-light drop-shadow-sm">
+                    At the <strong class="text-white font-semibold">Peruvian Australian Global Mining Alliance (PAGMA)</strong>, we connect mining professionals through networking, cultural exchange, and knowledge sharing, fostering innovation, sustainability, and global leadership for a more responsible mining industry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WHY JOIN PAGMA -->
+    <section class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center space-y-4 mb-16">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-pagma-gold uppercase bg-pagma-gold/15 border border-pagma-gold/30">
+                Alliance Benefits
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif tracking-wide drop-shadow-md">
+                Why Join PAGMA
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group shine-effect">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pagma-gold/25 to-transparent flex items-center justify-center text-pagma-gold border border-pagma-gold/40 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-pagma-gold transition-colors">Networking Opportunities</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Connect directly with executives, engineers, and key stakeholders spanning Peru, Australia, and global markets.</p>
+                </div>
+            </div>
+            <div class="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group shine-effect">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pagma-gold/25 to-transparent flex items-center justify-center text-pagma-gold border border-pagma-gold/40 group-hover:scale-110 transition-transform">
+                        <i data-lucide="presentation" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-pagma-gold transition-colors">Expert Presentations</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Gain first-hand access to keynote presentations, technical papers, and industry-leading symposiums.</p>
+                </div>
+            </div>
+            <div class="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group shine-effect">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pagma-gold/25 to-transparent flex items-center justify-center text-pagma-gold border border-pagma-gold/40 group-hover:scale-110 transition-transform">
+                        <i data-lucide="languages" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-pagma-gold transition-colors">Cultural Exchange</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Bridge Australian mining innovation with Peru’s rich geological heritage and strategic resources.</p>
+                </div>
+            </div>
+            <div class="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group shine-effect">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pagma-gold/25 to-transparent flex items-center justify-center text-pagma-gold border border-pagma-gold/40 group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-pagma-gold transition-colors">Industry Insights</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">Stay ahead with cutting-edge ESG practices, technological advancements, and regulatory market trends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FOLLOW US & BECOME A MEMBER -->
+    <section id="linkedin-section" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Follow Us -->
+            <div class="liquid-glass-card rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center justify-between space-y-6">
+                <div class="space-y-3">
+                    <span class="text-xs uppercase font-bold tracking-widest text-sky-400">Social Network</span>
+                    <h3 class="text-3xl font-serif font-bold text-white drop-shadow-sm">Follow Us</h3>
+                    <p class="text-sm text-slate-300">Join our growing professional community on LinkedIn for real-time announcements.</p>
+                </div>
+
+                <div class="py-4">
+                    <a href="https://www.linkedin.com/company/pagmaustralia" target="_blank" rel="noopener noreferrer" class="inline-block p-4 rounded-2xl bg-white/10 border border-white/20 hover:bg-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group shadow-lg">
+                        <img src="linkedin.png" alt="LinkedIn" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform" onerror="this.onerror=null; this.style.display='none'; document.getElementById('linkedin-svg-fallback').classList.remove('hidden');">
+                        <div id="linkedin-svg-fallback" class="hidden text-sky-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="linkedin" class="w-16 h-16"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <a href="https://www.linkedin.com/company/pagmaustralia" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass w-full py-3.5 px-6 rounded-full text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2 border-sky-400/40">
+                    <span>Visit LinkedIn Page</span>
+                    <i data-lucide="external-link" class="w-4 h-4 text-sky-400"></i>
+                </a>
+            </div>
+
+            <!-- Become a Member (Connected to support.html) -->
+            <div id="join" class="liquid-glass-card rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center justify-between space-y-6 border-pagma-gold/30">
+                <div class="space-y-3">
+                    <span class="text-xs uppercase font-bold tracking-widest text-pagma-gold">Membership</span>
+                    <h3 class="text-3xl font-serif font-bold text-white drop-shadow-sm">Become a Member</h3>
+                    <p class="text-sm text-slate-300">Empower your professional journey and access exclusive alliance networks.</p>
+                </div>
+
+                <div class="py-6">
+                    <div class="w-20 h-20 rounded-full bg-pagma-gold/15 border border-pagma-gold/40 flex items-center justify-center text-pagma-gold mx-auto shadow-inner">
+                        <i data-lucide="user-plus" class="w-10 h-10"></i>
+                    </div>
+                </div>
+
+                <a href="support.html" class="btn-liquid-glass btn-liquid-gold w-full py-3.5 px-6 rounded-full text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+                    <span>Join</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: NEXT EVENT (Connected to events.html) -->
+    <section id="events" class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 text-center space-y-8 relative overflow-hidden">
+            <div class="space-y-3">
+                <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-pagma-gold uppercase bg-pagma-gold/15 border border-pagma-gold/30">
+                    Schedule
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif tracking-wide drop-shadow-md">
+                    Next Event
+                </h2>
+                <p class="text-slate-300 text-sm max-w-md mx-auto">
+                    Dinner Gala — Saturday 5 December 2026. Explore full schedules and tickets.
+                </p>
+            </div>
+
+            <div class="pt-4 max-w-xs mx-auto">
+                <a href="events.html" class="btn-liquid-glass btn-liquid-gold w-full py-4 px-8 rounded-full text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-pagma-gold"></i>
+                    <span>Event</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="sponsors" class="border-t border-white/15 py-12 px-4 text-center space-y-4 bg-slate-950/40 backdrop-blur-xl">
+        <div class="flex items-center justify-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-pagma-gold/25 flex items-center justify-center text-pagma-gold border border-pagma-gold/40">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="font-serif font-bold text-white tracking-wider">PAGMA</span>
+        </div>
+        <p class="text-xs text-slate-300 font-medium">© 2025 - 2026 Peruvian Australian Global Mining Alliance (PAGMA). All rights reserved.</p>
+        <p class="text-[11px] text-slate-400 max-w-md mx-auto">Designed and maintained by PAGMA. Reproduction or distribution without permission is prohibited.</p>
+    </footer>
+
+    <!-- SCRIPT FOR NAVBAR & MOBILE MENU -->
+    <script>
+        lucide.createIcons();
+
+        const dynamicIsland = document.getElementById('dynamic-island');
+        const headerWrap = document.getElementById('header-wrap');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                dynamicIsland.classList.add('scrolled');
+                headerWrap.classList.add('pt-4');
+                headerWrap.classList.remove('pt-0');
+            } else {
+                dynamicIsland.classList.remove('scrolled');
+                headerWrap.classList.remove('pt-4');
+                headerWrap.classList.add('pt-0');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGMA - Events & Past Conferences</title>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        pagma: {
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA7C11',
+                            navy: '#0A192F',
+                            navyLight: '#172A45',
+                            accent: '#38BDF8',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glass-hover': '0 12px 40px 0 rgba(212, 175, 55, 0.25)',
+                        'glow': '0 0 25px rgba(212, 175, 55, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .liquid-glass-card {
+            background: rgba(10, 25, 47, 0.3);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-glass-card:hover {
+            background: rgba(15, 30, 55, 0.4);
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-4px) scale(1.005);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-liquid-glass {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-liquid-glass:hover::before {
+            left: 150%;
+        }
+
+        .btn-liquid-glass:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-liquid-gold {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4) 0%, rgba(170, 124, 17, 0.2) 100%);
+            border: 1px solid rgba(243, 229, 171, 0.5);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-liquid-gold:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.55) 0%, rgba(170, 124, 17, 0.35) 100%);
+            border-color: rgba(243, 229, 171, 0.8);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.4), 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-bg {
+            background-image: 
+                linear-gradient(to bottom, rgba(10, 25, 47, 0.25), rgba(10, 25, 47, 0.45), rgba(10, 25, 47, 0.85)),
+                url('eventswallpaper.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        #dynamic-island {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0px;
+            background: rgba(10, 25, 47, 0.15);
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.2rem 3rem;
+        }
+
+        #dynamic-island.scrolled {
+            max-width: 48rem;
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            background: rgba(10, 25, 47, 0.4);
+            backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #9A7B1C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-pagma-navy text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-pagma-gold selection:text-pagma-navy hero-bg">
+
+    <!-- DYNAMIC ISLAND LIQUID GLASS NAVBAR WITH MOBILE HAMBURGER -->
+    <header class="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pt-0 transition-all duration-300" id="header-wrap">
+        <nav id="dynamic-island" class="flex items-center justify-between transition-all duration-500">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 rounded-full flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pagma-goldDark to-pagma-gold p-[1px] shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <img src="pagmalogo.png" alt="PAGMA Logo" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0A192F/D4AF37?text=PAGMA';">
+                </div>
+                <span class="font-serif font-bold text-lg tracking-wider text-white group-hover:text-pagma-gold transition-colors drop-shadow">PAGMA</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Home</a>
+                <a href="events.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/15 shadow-inner hover:bg-white/25 transition-all duration-200">Events</a>
+                <a href="support.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Join & Support</a>
+                <a href="#sponsors" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/15 transition-all duration-200">Sponsors</a>
+            </div>
+
+            <button id="menu-btn" aria-label="Toggle Navigation Menu" class="md:hidden p-2 rounded-full text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden w-[90%] max-w-sm mt-3 p-4 rounded-3xl liquid-glass border border-white/20 flex flex-col space-y-2 text-center shadow-2xl">
+            <a href="index.html" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Home</a>
+            <a href="events.html" class="py-2.5 rounded-xl font-medium text-white bg-white/15">Events</a>
+            <a href="support.html" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Join & Support</a>
+            <a href="#sponsors" class="py-2.5 rounded-xl font-medium text-slate-200 hover:bg-white/10">Sponsors</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[75vh] flex items-center justify-center pt-32 pb-16 px-4 overflow-hidden text-center">
+        <div class="relative max-w-4xl mx-auto space-y-6">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-pagma-gold uppercase bg-pagma-gold/15 border border-pagma-gold/30">
+                Upcoming Flagship Event
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white font-serif tracking-tight drop-shadow-lg">
+                Dinner Gala
+            </h1>
+            <p class="text-xl sm:text-2xl font-medium gold-gradient-text">
+                Saturday 5 December 2026
+            </p>
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENT: BEYOND BORDERS -->
+    <section class="relative py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+                <img src="beyondbordersposter.jpg" alt="Beyond Borders Dinner Gala Poster" class="w-full rounded-2xl shadow-2xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=Beyond+Borders+Poster';">
+            </div>
+            <div class="lg:col-span-6 space-y-6">
+                <span class="text-xs uppercase font-bold tracking-widest text-pagma-gold">Save the Date</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight">
+                    Beyond Borders: Dinner Gala
+                </h2>
+                <h3 class="text-lg font-semibold text-pagma-gold">
+                    Connect. Celebrate. Build the Future Together.
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Join PAGMA for an elegant evening celebrating the growing relationship between Australia and Latin America. Bringing together distinguished guests, business leaders, investors, diplomats and community members, the gala offers an opportunity to build meaningful connections and explore opportunities in trade, investment, mining, innovation and cultural exchange.
+                </p>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Enjoy fine dining, networking and a celebration of our shared cultures and ambitions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKETS SECTION -->
+    <section class="relative py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 space-y-6">
+            <h2 class="text-3xl font-serif font-bold text-white">Tickets</h2>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 py-4 text-lg">
+                <div class="bg-white/5 border border-white/10 px-6 py-4 rounded-2xl w-full sm:w-auto">
+                    <span class="text-slate-400 text-sm block">Non-Members</span>
+                    <span class="font-bold text-pagma-gold text-xl">From $110</span>
+                </div>
+                <div class="bg-white/5 border border-white/10 px-6 py-4 rounded-2xl w-full sm:w-auto">
+                    <span class="text-slate-400 text-sm block">Members</span>
+                    <span class="font-bold text-emerald-400 text-xl">Free</span>
+                </div>
+            </div>
+            <div class="pt-4">
+                <a href="https://www.eventbrite.com.au/e/beyond-borders-dinner-gala-tickets-2000999941691?aff=oddtdtcreator&keep_tld=true" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass btn-liquid-gold inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-white text-base shadow-xl">
+                    <span class="w-6 h-6 rounded-full bg-orange-600 flex items-center justify-center text-white text-xs font-black">Eb</span>
+                    <span>Book on Eventbrite</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE VENUE SECTION -->
+    <section class="relative py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-3xl font-serif font-bold text-white">The Venue</h2>
+            <p class="text-slate-400 text-sm">Join us at our designated host location in Perth CBD</p>
+        </div>
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 h-[400px] rounded-2xl overflow-hidden border border-white/20">
+                <iframe title="Ibis Hotel Location Map" src="https://maps.google.com/maps?q=334%20Murray%20St,%20Perth,%20WA,%206000&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="lg:col-span-5 space-y-6 text-left p-4">
+                <div>
+                    <span class="text-xs uppercase font-bold tracking-widest text-pagma-gold">Venue Name</span>
+                    <h3 class="text-2xl font-bold text-white mt-1">Ibis Hotel</h3>
+                </div>
+                <div>
+                    <span class="text-xs uppercase font-bold tracking-widest text-pagma-gold">Address</span>
+                    <p class="text-slate-200 text-lg mt-1 font-medium">334 Murray St, Perth, WA 6000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAST EVENTS SECTION -->
+    <section class="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24">
+        <div class="text-center space-y-3">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-pagma-gold uppercase bg-pagma-gold/15 border border-pagma-gold/30">Archive</span>
+            <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white">Past Events</h2>
+        </div>
+
+        <!-- PAST EVENT 1: Beyond Future of Mining -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group">
+                <div class="slideshow-container-1 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="bfom1.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="BFOM 1" onerror="this.src='https://placehold.co/600x400/0A192F/D4AF37?text=BFOM+Photo+1';">
+                    <img src="bfom2.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 2">
+                    <img src="bfom3.jpg" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 3">
+                    <img src="bfom4.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 4">
+                    <img src="bfom5.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 5">
+                    <img src="bfom6.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 6">
+                    <img src="bfom7.png" class="slide-item-1 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="BFOM 7">
+                </div>
+                <button onclick="plusSlides(-1, 0)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 0)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="lg:col-span-6">
+                <img src="futureofminingposter.png" alt="Future of Mining Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=Future+of+Mining+Poster';">
+            </div>
+        </div>
+
+        <!-- PAST EVENT 2: AI and Cross Cultural -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group order-2 lg:order-1">
+                <div class="slideshow-container-2 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="aiccl1.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="AICCL 1">
+                    <img src="aiccl2.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 2">
+                    <img src="aiccl3.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 3">
+                    <img src="aiccl4.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 4">
+                    <img src="aiccl5.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 5">
+                    <img src="aiccl6.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 6">
+                    <img src="aiccl7.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 7">
+                    <img src="aiccl8.png" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 8">
+                    <img src="aiccl9.jpg" class="slide-item-2 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="AICCL 9">
+                </div>
+                <button onclick="plusSlides(-1, 1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2">
+                <img src="aicrossculturalposter.png" alt="AI & Cross Cultural Leadership Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=AI+Cross+Cultural+Poster';">
+            </div>
+        </div>
+
+        <!-- PAST EVENT 3: Annual Dinner Gala 2025 -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+                <img src="adg2025.png" alt="Annual Dinner Gala 2025 Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=Dinner+Gala+2025+Poster';">
+            </div>
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group">
+                <div class="slideshow-container-3 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="ang1.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="ANG 1">
+                    <img src="ang2.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 2">
+                    <img src="ang3.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 3">
+                    <img src="ang4.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 4">
+                    <img src="ang5.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 5">
+                    <img src="ang6.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 6">
+                    <img src="ang7.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 7">
+                    <img src="ang8.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 8">
+                    <img src="ang9.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 9">
+                    <img src="ang10.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 10">
+                    <img src="ang11.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 11">
+                    <img src="ang12.png" class="slide-item-3 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="ANG 12">
+                </div>
+                <button onclick="plusSlides(-1, 2)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 2)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+
+        <!-- PAST EVENT 4: Critical Minerals Forum -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group order-2 lg:order-1">
+                <div class="slideshow-container-4 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="cmf1.jpg" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="CMF 1">
+                    <img src="cmf2.jpg" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 2">
+                    <img src="cmf3.jpg" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 3">
+                    <img src="cmf4.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 4">
+                    <img src="cmf5.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 5">
+                    <img src="cmf6.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 6">
+                    <img src="cmf7.jpg" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 7">
+                    <img src="cmf8.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 8">
+                    <img src="cmf9.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 9">
+                    <img src="cmf10.jpg" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 10">
+                    <img src="cmf11.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 11">
+                    <img src="cmf12.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 12">
+                    <img src="cmf13.png" class="slide-item-4 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="CMF 13">
+                </div>
+                <button onclick="plusSlides(-1, 3)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 3)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2">
+                <img src="criticalminerals25poster.png" alt="Critical Minerals Forum 2025 Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=Critical+Minerals+Poster';">
+            </div>
+        </div>
+
+        <!-- PAST EVENT 5: PAGMA Forum 2 2025 -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+                <img src="pagma2ndforumposter.png" alt="PAGMA 2nd Forum Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=2nd+Forum+Poster';">
+            </div>
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group">
+                <div class="slideshow-container-5 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="pfs1.jpg" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="PFS 1">
+                    <img src="pfs2.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 2">
+                    <img src="pfs3.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 3">
+                    <img src="pfs4.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 4">
+                    <img src="pfs5.jpg" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 5">
+                    <img src="pfs6.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 6">
+                    <img src="pfs7.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 7">
+                    <img src="pfs8.png" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 8">
+                    <img src="pfs9.jpg" class="slide-item-5 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PFS 9">
+                </div>
+                <button onclick="plusSlides(-1, 4)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 4)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+
+        <!-- PAST EVENT 6: PAGMA Forum 2025 (Oldest Past Event) -->
+        <div class="liquid-glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group order-2 lg:order-1">
+                <div class="slideshow-container-6 relative h-[380px] w-full flex items-center justify-center">
+                    <img src="pf1.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="PF 1">
+                    <img src="pf2.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 2">
+                    <img src="pf3.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 3">
+                    <img src="pf4.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 4">
+                    <img src="pf5.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 5">
+                    <img src="pf6.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 6">
+                    <img src="pf7.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 7">
+                    <img src="pf8.png" class="slide-item-6 absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="PF 8">
+                </div>
+                <button onclick="plusSlides(-1, 5)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusSlides(1, 5)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2">
+                <img src="pagmaforumposter.png" alt="PAGMA Forum 2025 Poster" class="w-full rounded-2xl shadow-xl border border-white/20 object-cover" onerror="this.src='https://placehold.co/600x800/0A192F/D4AF37?text=PAGMA+Forum+Poster';">
+            </div>
+        </div>
+
+        <!-- NEW SECTION 1: EVENT ACTIVITIES BREAKDOWN (BELOW PAGMA FORUM 2025) -->
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Left Box: Break-The-Ice Activities -->
+                <div class="space-y-4 text-center">
+                    <h3 class="text-xl font-serif font-bold text-pagma-gold">Break-the-Ice Activities:</h3>
+                    <div class="rounded-2xl overflow-hidden border border-white/20 h-64 bg-slate-950/40">
+                        <img src="breaktheice.jpg" alt="Break the Ice Activities" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0A192F/D4AF37?text=Break-The-Ice+Activities';">
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                        Start the evening with light and engaging icebreaker activities designed to help guests connect in a relaxed and friendly environment.
+                    </p>
+                </div>
+
+                <!-- Middle Box: Expert Presentations -->
+                <div class="space-y-4 text-center">
+                    <h3 class="text-xl font-serif font-bold text-pagma-gold">Expert Presentations:</h3>
+                    <div class="rounded-2xl overflow-hidden border border-white/20 h-64 bg-slate-950/40">
+                        <img src="expert.png" alt="Expert Presentations" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0A192F/D4AF37?text=Expert+Presentations';">
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                        Gain insights from seasoned professionals as they explore how resource evaluation and supplier innovation are reshaping competitive strategies in mining.
+                    </p>
+                </div>
+
+                <!-- Right Box: Professional Networking -->
+                <div class="space-y-4 text-center">
+                    <h3 class="text-xl font-serif font-bold text-pagma-gold">Professional Networking:</h3>
+                    <div class="rounded-2xl overflow-hidden border border-white/20 h-64 bg-slate-950/40">
+                        <img src="profesnetwork.png" alt="Professional Networking" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0A192F/D4AF37?text=Professional+Networking';">
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+                        Build meaningful connections with fellow attendees, including industry leaders, emerging professionals, and students—all sharing an interest in mining and innovation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION 2: OVERVIEW SECTION (BELOW ACTIVITIES BREAKDOWN) -->
+        <div class="liquid-glass-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Side: Overview Slideshow (overview1.png to overview4.png) -->
+            <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-white/20 bg-slate-950/60 group">
+                <div class="slideshow-container-overview relative h-[380px] w-full flex items-center justify-center">
+                    <img src="overview1.png" class="slide-item-overview absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" alt="Overview Photo 1" onerror="this.src='https://placehold.co/600x400/0A192F/D4AF37?text=Overview+Photo+1';">
+                    <img src="overview2.png" class="slide-item-overview absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="Overview Photo 2">
+                    <img src="overview3.png" class="slide-item-overview absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="Overview Photo 3">
+                    <img src="overview4.png" class="slide-item-overview absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0" alt="Overview Photo 4">
+                </div>
+                <button onclick="plusOverviewSlides(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="plusOverviewSlides(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center hover:bg-pagma-gold hover:text-pagma-navy transition-colors z-20"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Right Side: Overview Text Statement -->
+            <div class="lg:col-span-5 space-y-4">
+                <h3 class="text-2xl font-serif font-bold text-white">Overview</h3>
+                <p class="text-base sm:text-lg text-slate-100 leading-relaxed font-light drop-shadow-sm">
+                    Experience expert insights, interactive discussions, and valuable networking opportunities with mining industry leaders and innovators.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="sponsors" class="border-t border-white/15 py-12 px-4 text-center space-y-4 bg-slate-950/40 backdrop-blur-xl mt-20">
+        <div class="flex items-center justify-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-pagma-gold/25 flex items-center justify-center text-pagma-gold border border-pagma-gold/40">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="font-serif font-bold text-white tracking-wider">PAGMA</span>
+        </div>
+        <p class="text-xs text-slate-300 font-medium">© 2025 - 2026 Peruvian Australian Global Mining Alliance (PAGMA). All rights reserved.</p>
+        <p class="text-[11px] text-slate-400 max-w-md mx-auto">Designed and maintained by PAGMA. Reproduction or distribution without permission is prohibited.</p>
+    </footer>
+
+    <!-- SCRIPT FOR NAVBAR & AUTOMATED SLIDESHOWS -->
+    <script>
+        lucide.createIcons();
+
+        const dynamicIsland = document.getElementById('dynamic-island');
+        const headerWrap = document.getElementById('header-wrap');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                dynamicIsland.classList.add('scrolled');
+                headerWrap.classList.add('pt-4');
+                headerWrap.classList.remove('pt-0');
+            } else {
+                dynamicIsland.classList.remove('scrolled');
+                headerWrap.classList.remove('pt-4');
+                headerWrap.classList.add('pt-0');
+            }
+        });
+
+        // Slideshow Logic for Past Events
+        const slideIndices = [0, 0, 0, 0, 0, 0];
+        const slideClasses = ['.slide-item-1', '.slide-item-2', '.slide-item-3', '.slide-item-4', '.slide-item-5', '.slide-item-6'];
+
+        function showSlides(sliderIndex, n) {
+            const slides = document.querySelectorAll(slideClasses[sliderIndex]);
+            if (slides.length === 0) return;
+            
+            slideIndices[sliderIndex] += n;
+            if (slideIndices[sliderIndex] >= slides.length) { slideIndices[sliderIndex] = 0; }
+            if (slideIndices[sliderIndex] < 0) { slideIndices[sliderIndex] = slides.length - 1; }
+
+            slides.forEach((slide, idx) => {
+                slide.style.opacity = (idx === slideIndices[sliderIndex]) ? '1' : '0';
+            });
+        }
+
+        function plusSlides(n, sliderIndex) {
+            showSlides(sliderIndex, n);
+        }
+
+        // Overview Slideshow Logic
+        let overviewIndex = 0;
+        function showOverviewSlides(n) {
+            const slides = document.querySelectorAll('.slide-item-overview');
+            if (slides.length === 0) return;
+            
+            overviewIndex += n;
+            if (overviewIndex >= slides.length) { overviewIndex = 0; }
+            if (overviewIndex < 0) { overviewIndex = slides.length - 1; }
+
+            slides.forEach((slide, idx) => {
+                slide.style.opacity = (idx === overviewIndex) ? '1' : '0';
+            });
+        }
+
+        function plusOverviewSlides(n) {
+            showOverviewSlides(n);
+        }
+
+        // Auto Rotation Loops
+        document.addEventListener("DOMContentLoaded", () => {
+            slideClasses.forEach((cls, idx) => {
+                const slides = document.querySelectorAll(cls);
+                if (slides.length > 0) {
+                    setInterval(() => { showSlides(idx, 1); }, 4500);
+                }
+            });
+
+            setInterval(() => { showOverviewSlides(1); }, 4500);
+        });
+    </script>
+</body>
+</html>
